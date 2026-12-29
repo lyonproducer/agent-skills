@@ -4,6 +4,14 @@ This document summarizes all changes made to reorganize the Angular + Ionic AI A
 
 ---
 
+# ✅ v2.3.2 Ionic Architecture Clarifications — December 29, 2026
+
+- Standardized feature-layer file names on dot-role suffixes and updated the skill's examples and references.
+- Clarified that online features inject HTTP directly into their facade, while sync services are reserved for offline or background synchronization.
+- Aligned project-level guidance and the example signal store with the architecture skill.
+
+---
+
 # ✅ v2.3.1 LLM-First Skill Refactor (Capacitor Skills) — October 1, 2026
 
 ## Summary

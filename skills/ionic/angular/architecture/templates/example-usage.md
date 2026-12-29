@@ -78,7 +78,7 @@ src/app/
         └── not-found/
 ```
 
-**Don't forget the iOS configuration in app.component.ts!**
+**Don't forget the iOS configuration in app.ts!**
 
 ---
 
