@@ -108,7 +108,7 @@ After installation, confirm:
 |---------|------|--------------|
 | Scope Rule | 1 page → local; same feature across pages → `features/<feature>/components/`; 2+ features → `shared/ui/` | [ionic-angular-architecture](skills/ionic/angular/architecture/SKILL.md) |
 | Feature-Driven Slicing | `features/<feature>/` splits into `models/`, `store/`, `services/`, `utils/`, `components/` | [ionic-angular-architecture](skills/ionic/angular/architecture/SKILL.md) |
-| Facade pattern | Pages inject ONLY `*-facade.service.ts` — never `*-http`, `*-storage`, `*-sync` | [ionic-angular-architecture](skills/ionic/angular/architecture/SKILL.md) |
+| Facade pattern | Pages inject ONLY `*.facade.ts` — never `*.http.ts`, `*.storage.ts`, `*.sync.ts` | [ionic-angular-architecture](skills/ionic/angular/architecture/SKILL.md) |
 | Modern Angular | Standalone, signals, `inject()`, native control flow, zoneless, NO lifecycle hooks | [angular-core](skills/angular/core/SKILL.md) |
 | Capacitor over Ionic Platform | Use `Capacitor.getPlatform()`, never `Platform.is()` | [ionic-angular-capacitor](skills/ionic/angular/capacitor/SKILL.md) |
 

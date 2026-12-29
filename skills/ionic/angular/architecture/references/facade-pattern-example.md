@@ -21,20 +21,21 @@ export function mapPaymentDtoToModel(dto: PaymentDto): PaymentModel {
 ## HTTP Service
 
 ```typescript
-// features/payments/services/payments-http.service.ts
+// features/payments/services/payments.http.ts
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { PAYMENTS_API } from '@shared/constants/api.constants';
 import { mapPaymentDtoToModel } from '../utils/payments.mapper';
 import { PaymentModel } from '../models/payment.model';
+import { PaymentDto } from '../models/payment.dto';
 
 @Injectable({ providedIn: 'root' })
 export class PaymentsHttpService {
   private readonly http = inject(HttpClient);
 
   async fetchPayments(): Promise<PaymentModel[]> {
-    const dtos = await firstValueFrom(this.http.get(PAYMENTS_API.LIST));
+    const dtos = await firstValueFrom(this.http.get<PaymentDto[]>(PAYMENTS_API.LIST));
     return dtos.map(mapPaymentDtoToModel);
   }
 }
@@ -49,30 +50,31 @@ import { PaymentModel } from '../models/payment.model';
 
 @Injectable({ providedIn: 'root' })
 export class PaymentsStore {
-  private readonly _items = signal<PaymentModel[]>([]);
-  private readonly _loading = signal(false);
+  private readonly _state = signal({ items: [] as PaymentModel[], loading: false });
 
-  readonly items = computed(() => this._items());
-  readonly loading = computed(() => this._loading());
+  readonly items = computed(() => this._state().items);
+  readonly loading = computed(() => this._state().loading);
 
   setItems(items: PaymentModel[]): void {
-    this._items.set(items);
+    this._state.update((state) => ({ ...state, items }));
   }
 
   setLoading(loading: boolean): void {
-    this._loading.set(loading);
+    this._state.update((state) => ({ ...state, loading }));
   }
 }
 ```
 
 ## Facade (single contact point for pages)
 
+This feature uses HTTP directly because it does not require offline or background sync.
+
 ```typescript
-// features/payments/services/payments-facade.service.ts
+// features/payments/services/payments.facade.ts
 import { Injectable, inject } from '@angular/core';
 import { PaymentsStore } from '../store/payments.store';
-import { PaymentsHttpService } from './payments-http.service';
-import { PaymentsStorageService } from './payments-storage.service';
+import { PaymentsHttpService } from './payments.http';
+import { PaymentsStorageService } from './payments.storage';
 
 @Injectable({ providedIn: 'root' })
 export class PaymentsFacade {
@@ -106,7 +108,7 @@ export class PaymentsFacade {
 ```typescript
 // pages/in-app/features/payment/payment.page.ts
 import { Component, inject } from '@angular/core';
-import { PaymentsFacade } from '@features/payments/services/payments-facade.service';
+import { PaymentsFacade } from '@features/payments/services/payments.facade';
 
 @Component({
   selector: 'app-payment',
@@ -167,10 +169,10 @@ export class UserStore {
 ```
 
 ```typescript
-// features/user/services/user-facade.service.ts
+// features/user/services/user.facade.ts
 import { Injectable, inject } from '@angular/core';
 import { UserStore } from '../store/user.store';
-import { UserHttpService } from './user-http.service';
+import { UserHttpService } from './user.http';
 
 @Injectable({ providedIn: 'root' })
 export class UserFacade {

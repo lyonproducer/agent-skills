@@ -19,15 +19,15 @@ src/
 │   │   │   ├── guards/
 │   │   │   │   ├── auth.guard.ts
 │   │   │   │   └── public.guard.ts
-│   │   │   └── auth.service.ts
+│   │   │   └── auth.ts
 │   │   ├── http/
 │   │   │   ├── app-http.interceptor.ts
 │   │   │   └── crashlytics-error-handler.interceptor.ts
 │   │   ├── storage/
-│   │   │   └── storage.service.ts
+│   │   │   └── storage.ts
 │   │   └── device/
-│   │       ├── network.service.ts
-│   │       └── push-notification.service.ts
+│   │       ├── network.ts
+│   │       └── push-notification.ts
 │   │
 │   ├── shared/                        # Cross-feature UI + utilities
 │   │   ├── ui/                        # Components used by 2+ pages/features
@@ -39,8 +39,8 @@ src/
 │   │   │   └── cards/
 │   │   │       └── info-card.ts
 │   │   ├── utils/
-│   │   │   ├── ui.service.ts
-│   │   │   └── router.service.ts
+│   │   │   ├── ui.ts
+│   │   │   └── router.ts
 │   │   ├── pipes/
 │   │   │   └── date-format.pipe.ts
 │   │   ├── directives/
@@ -52,14 +52,22 @@ src/
 │   ├── features/                      # Business logic by domain
 │   │   ├── user/
 │   │   │   ├── models/
-│   │   │   ├── data/
-│   │   │   └── state/
+│   │   │   ├── store/
+│   │   │   ├── services/
+│   │   │   ├── utils/
+│   │   │   └── components/
 │   │   └── payments/
 │   │       ├── models/
-│   │       ├── data/
-│   │       ├── components/            # Reused in payments feature pages
+│   │       ├── store/
+│   │       ├── services/
+│   │       │   ├── payments.facade.ts
+│   │       │   ├── payments.http.ts
+│   │       │   ├── payments.storage.ts  # Optional
+│   │       │   └── payments.sync.ts     # Optional
+│   │       ├── utils/
+│   │       │   └── payments.mapper.ts
+│   │       └── components/            # Reused in payments feature pages
 │   │       │   └── payment-form.ts
-│   │       └── payments.service.ts
 │   │
 │   ├── pages/
 │   │   ├── start-app/
@@ -76,7 +84,7 @@ src/
 │   │       ├── maintenance/
 │   │       └── out-app.routes.ts
 │   │
-│   ├── app.component.ts
+│   ├── app.ts
 │   ├── app.config.ts
 │   └── app.routes.ts
 │
@@ -176,7 +184,7 @@ export class HeaderBackComponent {
 ### 4. Core Services
 
 ```typescript
-// core/auth/auth.service.ts
+// core/auth/auth.ts
 // ✅ Singleton used throughout app → Goes in core
 @Injectable({
   providedIn: 'root'
@@ -202,7 +210,7 @@ export class AuthService {
 - **Components**: `feature-name.ts` (no `.component` suffix)
 - **Feature components**: `features/<feature>/components/feature-name.ts` (when reused in same feature pages)
 - **Shared UI components**: `shared/ui/<category>/feature-name.ts` (when reused in 2+ pages/features)
-- **Services**: `feature-name.service.ts`
+- **Services**: `feature-name.ts`; feature layers use `feature-name.facade.ts`, `.http.ts`, `.storage.ts`, or `.sync.ts` as needed
 - **Guards**: `feature-name.guard.ts`
 - **Pipes**: `pipe-name.pipe.ts`
 - **Models**: `model-name.model.ts`
@@ -314,7 +322,8 @@ export const tabsRoutes: Routes = [
     "paths": {
       "@pages/*": ["src/app/pages/*"],
       "@shared/*": ["src/app/shared/*"],
-      "@core/*": ["src/app/core/*"]
+      "@core/*": ["src/app/core/*"],
+      "@features/*": ["src/app/features/*"]
     }
   }
 }
@@ -351,6 +360,6 @@ When creating a new component/service, ask:
    - Descriptive of business function
 
 5. ✅ Using path aliases?
-   - `@pages`, `@shared`, `@core`
+   - `@pages`, `@shared`, `@core`, `@features`
 
 Follow this structure religiously and your codebase will be clean, scalable, and immediately understandable!

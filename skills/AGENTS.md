@@ -140,7 +140,7 @@ When performing these actions, **ALWAYS** invoke the corresponding skill FIRST:
 | Creating feature services (facade, http, storage, sync) | `ionic-angular-architecture` | Naming conventions, dependency inversion, pages inject Facade only |
 | Wiring feature state to pages | `ionic-angular-architecture` | Store coordinated by Facade; expose readonly signals via Facade |
 | Detecting iOS/Android | `ionic-angular-capacitor` | Capacitor.getPlatform() - NEVER Ionic Platform |
-| Configuring status bar | `ionic-angular-capacitor` | iOS status bar setup in app.component |
+| Configuring status bar | `ionic-angular-capacitor` | iOS status bar setup in app.ts |
 | Setting up push notifications | `ionic-angular-capacitor` | Push notification service structure |
 | Configuring storage | `ionic-angular-capacitor` | Ionic Storage setup in main.ts |
 | Choosing a third-party/community plugin | `capacitor-plugins` | Full plugin catalog with references |
@@ -301,12 +301,12 @@ When performing these actions, **ALWAYS** invoke the corresponding skill FIRST:
 
 ### 5. Mobile-First (REQUIRED for Capacitor)
 - Use `Capacitor.getPlatform()`, NEVER Ionic Platform
-- Configure iOS status bar in app.component
+- Configure iOS status bar in app.ts
 - Use Ionic Storage for persistence
 
 ### 6. Feature Facade (REQUIRED for `features/`)
-- Pages and UI components inject ONLY `*-facade.service.ts` — never `*-http`, `*-storage`, or `*-sync`
-- Facade coordinates Store, Sync, and Storage; Sync uses HTTP; HTTP uses pure Mapper functions
+- Pages and UI components inject ONLY `*.facade.ts` — never `*.http.ts`, `*.storage.ts`, or `*.sync.ts`
+- Facade coordinates Store and optional Storage; it uses Sync for offline/background synchronization or HTTP directly otherwise. Sync uses HTTP; HTTP uses pure Mapper functions
 - Mappers live in `features/<feature>/utils/*.mapper.ts` as pure functions — NO `@Injectable()`
 - All feature services use `inject()`, never constructor injection
 
